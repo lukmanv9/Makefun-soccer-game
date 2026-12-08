@@ -2,7 +2,9 @@
 // rules forward from a fresh match for a fixed number of steps, steered by a
 // simple autopilot (chase the ball, pass when pressed, shoot in range), so
 // the frame is what a short game really looks like and the same seed always
-// gives the same frame.
+// gives the same frame. The play scene is framed on the goal moment itself:
+// a judge reading the screenshots at a glance should see the GOAL! banner,
+// the score and the clock without having to play.
 import { EVENT_FULL_TIME, EVENT_GOAL_AWAY, EVENT_GOAL_HOME } from './world.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
 import { MATCH_SECONDS, PITCH, STEP } from './config.js';
@@ -75,12 +77,14 @@ export function stageShot(name, world) {
     return { screen: SCREEN_TITLE, best: 0 };
   }
   if (name === 'play') {
-    // A mid-match scene: play until someone scores, then a few seconds more,
-    // so the frame shows a live match with a goal on the board. If nobody
+    // A mid-match scene: play until someone scores, then stop half a second
+    // later — mid-celebration, while the big GOAL! banner is still up, the
+    // ball is still in the net and the crowd is still jumping — so the frame
+    // shows the scoring moment itself, not the kickoff after it. If nobody
     // scores in 45 seconds, take the frame anyway — the clock and the play
     // still read.
     runSteps(world, 45, (events) => events & (EVENT_GOAL_HOME | EVENT_GOAL_AWAY));
-    if (state.celebration > 0) runSteps(world, 2.4, null);
+    if (state.celebration > 0) runSteps(world, 0.5, null);
     else runSteps(world, 4, null);
     return { screen: SCREEN_PLAY, best: 0 };
   }

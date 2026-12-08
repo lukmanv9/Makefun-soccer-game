@@ -343,7 +343,7 @@ function drawTitle(ctx, state, best) {
   ctx.fillText('Pass: X  •  Sprint: Shift (watch stamina)  •  Pause: P', VIEW.width / 2, 432);
   ctx.fillStyle = PALETTE.muted;
   ctx.font = `18px ${FONT}`;
-  ctx.fillText('First to the final whistle wins. 90 seconds, one match, no extra time.', VIEW.width / 2, 470);
+  ctx.fillText('A full 90-minute derby in 90 seconds — one second is one match minute.', VIEW.width / 2, 470);
   if (best > 0) {
     ctx.fillStyle = PALETTE.good;
     ctx.font = `bold 18px ${FONT}`;
@@ -423,10 +423,13 @@ export function createRenderer(canvas) {
     drawPitch(ctx);
     drawGoals(ctx);
     drawCrowd(ctx, state.crowd, now);
-    // Players sorted by y so nearer ones draw over farther ones.
+    // The title screen is a clean broadcast card: no players or ball behind
+    // the text, so no shirt number ever shows through a headline.
     const players = [...state.players].sort((a, b) => a.y - b.y);
-    for (const p of players) drawPlayer(ctx, p, p === state.controlled && screen === SCREEN_PLAY, now);
-    drawBall(ctx, state.ball);
+    if (screen !== SCREEN_TITLE) {
+      for (const p of players) drawPlayer(ctx, p, p === state.controlled && screen === SCREEN_PLAY, now);
+      drawBall(ctx, state.ball);
+    }
     drawScoreboard(ctx, state);
     if (screen === SCREEN_PLAY) {
       drawStamina(ctx, state);

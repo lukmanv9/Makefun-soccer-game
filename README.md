@@ -4,10 +4,10 @@
 [![rank](https://make.fun/badge/best-soccer-game-20261207-1600/lukmanv9/Makefun-soccer-game/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard)
 [![reward](https://make.fun/badge/best-soccer-game-20261207-1600/lukmanv9/Makefun-soccer-game/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600)
 
-Five-a-side soccer under the lights. You are the **Sunset Strikers** (orange),
-up against the **Harbor Gulls** (teal), in a 90-second match — one second is
-one match minute — with a scoreboard, a clock, a crowd that jumps when the
-ball crosses the line, and a full-time whistle that ends it.
+A full 90-minute derby in 90 seconds — one second is one match minute.
+You are the **Sunset Strikers** (orange), up against the **Harbor Gulls**
+(teal), with a scoreboard, a clock, a crowd that jumps when the ball crosses
+the line, and a full-time whistle that ends it.
 
 ## How to play
 
@@ -54,6 +54,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - `game/src/render.js` — the pitch, the crowd, the kits, the HUD and the
   title / pause / goal / full-time screens
 - `game/src/shots.js` — the staged screenshot scenes and their autopilot
+  (the play shot is framed on the goal moment: GOAL! banner mid-celebration)
 - `game/src/main.js` — boot, the loop and the four screens
 
 ---
